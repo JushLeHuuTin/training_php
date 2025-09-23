@@ -1,9 +1,19 @@
 <?php
 // Start the session
+ini_set('session.save_handler', 'redis');
+ini_set('session.save_path', 'tcp://127.0.0.1:6379');
+// Nhận session id từ query nếu có
+if (!empty($_GET['PHPSESSID'])) {
+    session_id($_GET['PHPSESSID']);
+}
 session_start();
 
 require_once 'models/UserModel.php';
 $userModel = new UserModel();
+
+if (!isset($_SESSION['id'])) {
+    die("Access denied. Please login.");
+}
 
 $params = [];
 if (!empty($_GET['keyword'])) {

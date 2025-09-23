@@ -1,4 +1,6 @@
 <?php
+ini_set('session.save_handler', 'redis');
+ini_set('session.save_path', 'tcp://127.0.0.1:6379');
 // Start the session
 session_start();
 
@@ -15,15 +17,20 @@ if (!empty($_POST['submit'])) {
     if ($user = $userModel->auth($users['username'], $users['password'])) {
         //Login successful
         $_SESSION['id'] = $user[0]['id'];
-
         $_SESSION['message'] = 'Login successful';
-        header('location: list_users.php');
+         // Xuất session_id ra client
+        echo "<script>
+         localStorage.setItem('session_id', '" . session_id() . "');
+        window.location.href = 'list_users.php?PHPSESSID=" . session_id() . "';
+        </script>";
+        exit;
     }else {
         //Login failed
         $_SESSION['message'] = 'Login failed';
     }
 
 }
+
 
 ?>
 <!DOCTYPE html>
