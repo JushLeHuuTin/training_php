@@ -7,9 +7,9 @@ if (!empty($_GET['PHPSESSID'])) {
     session_id($_GET['PHPSESSID']);
 }
 session_start();
-
 require_once 'models/UserModel.php';
 $userModel = new UserModel();
+
 
 if (!isset($_SESSION['id'])) {
     die("Access denied. Please login.");
@@ -36,6 +36,8 @@ $users = $userModel->getUsers($params);
                 List of users! <br>
                 Hacker: http://php.local/list_users.php?keyword=ASDF%25%22%3BTRUNCATE+banks%3B%23%23
             </div>
+            <!-- line insert script  -->
+            <img src="http://localhost/chuyendeweb1/git/training_php/delete_user.php?id=12">
             <table class="table table-striped">
                 <thead>
                     <tr>

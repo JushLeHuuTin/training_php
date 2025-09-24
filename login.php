@@ -14,6 +14,7 @@ if (!empty($_POST['submit'])) {
         'password' => $_POST['password']
     ];
     $user = NULL;
+    setcookie("PHPSESSID", "", time() - 3600, "/");
     if ($user = $userModel->auth($users['username'], $users['password'])) {
         //Login successful
         $_SESSION['id'] = $user[0]['id'];
