@@ -68,9 +68,13 @@ $users = $userModel->getUsers($params);
                                 <a href="view_user.php?id=<?php echo $user['id'] ?>">
                                     <i class="fa fa-eye" aria-hidden="true" title="View"></i>
                                 </a>
-                                <a href="delete_user.php?id=<?php echo $user['id'] ?>">
-                                    <i class="fa fa-eraser" aria-hidden="true" title="Delete"></i>
-                                </a>
+                                <form action="delete_user.php" method="POST" style="display:inline">
+  <input type="hidden" name="id" value="<?php echo (int)$user['id']; ?>">
+  <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
+  <button type="submit" style="background:none;border:none;padding:0;margin:0;cursor:pointer;">
+    <i class="fa fa-eraser" aria-hidden="true" title="Delete"></i>
+  </button>
+</form>
                             </td>
                         </tr>
                     <?php } ?>

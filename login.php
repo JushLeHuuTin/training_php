@@ -19,6 +19,12 @@ if (!empty($_POST['submit'])) {
         //Login successful
         $_SESSION['id'] = $user[0]['id'];
         $_SESSION['message'] = 'Login successful';
+        // create csrf token if not exists
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+        // Gán biến cho template
+$csrf = $_SESSION['csrf_token'];
          // Xuất session_id ra client
         echo "<script>
          localStorage.setItem('session_id', '" . session_id() . "');
