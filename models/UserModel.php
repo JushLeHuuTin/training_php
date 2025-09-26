@@ -7,14 +7,12 @@ class UserModel extends BaseModel {
     public function findUserById($id) {
         $sql = 'SELECT * FROM users WHERE id = '.$id;
         $user = $this->select($sql);
-
         return $user;
     }
 
     public function findUser($keyword) {
         $sql = 'SELECT * FROM users WHERE user_name LIKE %'.$keyword.'%'. ' OR user_email LIKE %'.$keyword.'%';
         $user = $this->select($sql);
-
         return $user;
     }
 
@@ -79,12 +77,23 @@ class UserModel extends BaseModel {
     public function getUsers($params = []) {
         //Keyword
         if (!empty($params['keyword'])) {
-            $sql = 'SELECT * FROM users WHERE name LIKE "%' . $params['keyword'] .'%"';
+            $sql = 'SELECT * FROM users WHERE name LIKE ?';
             //Keep this line to use Sql Injection
             //Don't change
             // die($sql);
-            //Example keyword: abcef%";TRUNCATE alo;##
-            $users = self::$_connection->multi_query($sql);
+            //Example keyword:  
+            $keyword = "%".$params['keyword']."%";
+            $stmt = self::$_connection->prepare($sql);
+            $stmt->bind_param('s',$keyword);
+            if (!$stmt->execute()) {
+                $err = $stmt->error;
+                $stmt->close();
+                throw new RuntimeException("Execute failed: " . $err);
+            }
+            $result = $stmt->get_result();
+            $users = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+            $stmt->close();
+            // $users = self::$_connection->multi_query($sql);
 
             //Get data
             // $users = $this->select($sql);
