@@ -80,14 +80,15 @@ class UserModel extends BaseModel {
         //Keyword
         if (!empty($params['keyword'])) {
             $sql = 'SELECT * FROM users WHERE name LIKE "%' . $params['keyword'] .'%"';
-
             //Keep this line to use Sql Injection
             //Don't change
-            //Example keyword: abcef%";TRUNCATE banks;##
+            // die($sql);
+            //Example keyword: abcef%";TRUNCATE alo;##
             $users = self::$_connection->multi_query($sql);
 
             //Get data
-            $users = $this->query($sql);
+            // $users = $this->select($sql);
+
         } else {
             $sql = 'SELECT * FROM users';
             $users = $this->select($sql);

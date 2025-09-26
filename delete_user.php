@@ -8,7 +8,6 @@ session_start();
 //     echo "Method Not Allowed";
 //     exit;
 // }
-// die( $_SESSION['csrf_token'] );
 
 // 2) phải login
 // if (!isset($_SESSION['id'])) {
@@ -16,9 +15,9 @@ session_start();
 //     echo "Access denied";
 //     exit;
 // }
-
 // 3) kiểm tra CSRF token
-$token = $_POST['csrf_token'] ?? "";
+// die();
+$token = $_GET['csrf_token'] ?? "";
 if (empty($token) || !hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
     http_response_code(403);
     echo "CSRF validation failed";
@@ -29,8 +28,8 @@ $userModel = new UserModel();
 $user = NULL; //Add new user
 $id = NULL;
 
-if (!empty($_POST['id'])) {
-    $id = $_POST['id'];
+if (!empty($_GET['id'])) {
+    $id = $_GET['id'];
     $userModel->deleteUserById($id);//Delete existing user
 }
 header('location: list_users.php');

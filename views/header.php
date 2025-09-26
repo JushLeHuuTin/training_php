@@ -8,7 +8,8 @@ $keyword = '';
 if(!empty($_GET['keyword'])) {
     $keyword = $_GET['keyword'];
 }
-?>
+// ?>
+<?echo $keyword;?>
 <div class="container">
     <nav class="navbar navbar-icon-top navbar-default">
 
@@ -28,10 +29,10 @@ if(!empty($_GET['keyword'])) {
                     <li><a href="form_user.php">Add new user</a></li>
 
                 </ul>
-                <form class="navbar-form navbar-left">
+                <form method="get" class="navbar-form navbar-left">
                     <div class="form-group">
                         <input type="text" name="keyword" class="form-control" placeholder="Search users"
-                               value="<?php echo $keyword ?>"
+                               value="<?php echo htmlspecialchars($keyword) ?>"
                         >
                     </div>
                     <button type="submit" class="btn btn-default">Search</button>

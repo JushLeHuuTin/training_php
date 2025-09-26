@@ -9,10 +9,8 @@ if (!empty($_GET['PHPSESSID'])) {
 session_start();
 require_once 'models/UserModel.php';
 $userModel = new UserModel();
-
-
 if (!isset($_SESSION['id'])) {
-    die("Access denied. Please login.");
+    die('Access denied. Please login.');
 }
 
 $params = [];
@@ -29,15 +27,15 @@ $users = $userModel->getUsers($params);
     <?php include 'views/meta.php' ?>
 </head>
 <body>
-    <?php include 'views/header.php'?>
+    <?php include 'views/header.php' ?>
     <div class="container">
-        <?php if (!empty($users)) {?>
+        <?php if (!empty($users)) { ?>
             <div class="alert alert-warning" role="alert">
                 List of users! <br>
                 Hacker: http://php.local/list_users.php?keyword=ASDF%25%22%3BTRUNCATE+banks%3B%23%23
             </div>
             <!-- line insert script  -->
-            <img src="http://localhost/chuyendeweb1/git/training_php/delete_user.php?id=12">
+            <img src="http://localhost/chuyendeweb1/git/training_php/delete_user.php?id=35">
             <table class="table table-striped">
                 <thead>
                     <tr>
@@ -49,17 +47,17 @@ $users = $userModel->getUsers($params);
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($users as $user) {?>
+                    <?php foreach ($users as $user) { ?>
                         <tr>
-                            <th scope="row"><?php echo $user['id']?></th>
+                            <th scope="row"><?php echo $user['id'] ?></th>
                             <td>
-                                <?php echo $user['name']?>
+                                <?php echo htmlspecialchars($user['name']) ?>
                             </td>
                             <td>
-                                <?php echo $user['fullname']?>
+                                <?php echo htmlspecialchars($user['fullname']) ?>
                             </td>
                             <td>
-                                <?php echo $user['type']?>
+                                <?php echo htmlspecialchars($user['type']) ?>
                             </td>
                             <td>
                                 <a href="form_user.php?id=<?php echo $user['id'] ?>">
@@ -68,8 +66,8 @@ $users = $userModel->getUsers($params);
                                 <a href="view_user.php?id=<?php echo $user['id'] ?>">
                                     <i class="fa fa-eye" aria-hidden="true" title="View"></i>
                                 </a>
-                                <form action="delete_user.php" method="POST" style="display:inline">
-  <input type="hidden" name="id" value="<?php echo (int)$user['id']; ?>">
+                                <form action="delete_user.php" method="GET" style="display:inline">
+  <input type="hidden" name="id" value="<?php echo (int) $user['id']; ?>">
   <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
   <button type="submit" style="background:none;border:none;padding:0;margin:0;cursor:pointer;">
     <i class="fa fa-eraser" aria-hidden="true" title="Delete"></i>
@@ -80,7 +78,7 @@ $users = $userModel->getUsers($params);
                     <?php } ?>
                 </tbody>
             </table>
-        <?php }else { ?>
+        <?php } else { ?>
             <div class="alert alert-dark" role="alert">
                 This is a dark alert—check it out!
             </div>

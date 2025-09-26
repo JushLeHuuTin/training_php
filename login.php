@@ -24,7 +24,6 @@ if (!empty($_POST['submit'])) {
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         }
         // Gán biến cho template
-$csrf = $_SESSION['csrf_token'];
          // Xuất session_id ra client
         echo "<script>
          localStorage.setItem('session_id', '" . session_id() . "');
